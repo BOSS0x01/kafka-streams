@@ -21,12 +21,12 @@
             <artifactId>kafka-streams</artifactId>
             <version>4.1.1</version>
         </dependency>
-        <!-- https://mvnrepository.com/artifact/com.guicedee.services/slf4j -->
-<!--        <dependency>-->
-<!--            <groupId>com.guicedee.services</groupId>-->
-<!--            <artifactId>slf4j</artifactId>-->
-<!--            <version>1.2.2.1</version>-->
-<!--        </dependency>-->
+        <dependency>
+            <groupId>org.slf4j</groupId>
+            <artifactId>slf4j-simple</artifactId>
+            <version>2.0.9</version>
+        </dependency>
+
     </dependencies>
 
 </project>

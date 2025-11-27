@@ -1,23 +1,29 @@
-# Rapport Kafka text pipeline
+# Kafka Streams TP Tasks
 
-Résumé : lecture → nettoyage → filtrage → routage
+On souhaite implémenter une application Kafka Streams qui traite des messages texte envoyés dans un topic Kafka.
 
-- Capture 1 — Création des topics
+## Tâches à réaliser
 
-    - <!-- COMMENTAIRE: Capture montrant la création des topics text-input, text-clean et text-dead-letter. -->
-    - ![topics](screenshots/topics.png)
+- Créer les topics suivants :
+    - text-input
+    - text-clean
+    - text-dead-letter
+![topic creation.png](screenshots/topic%20creation.png)
+- Lire les messages du topic text-input. Chaque message est une simple chaîne de caractères.
 
-- Capture 2 — Envoi dans `text-input`
+- Effectuer les traitements suivants :
+    - Supprimer les espaces avant/après (trim)
+    - Remplacer les espaces multiples par un seul espace
+    - Convertir la chaîne en majuscules
 
-    - <!-- COMMENTAIRE: Capture montrant l'envoi de plusieurs messages (valides/invalide). -->
-    - ![producer](screenshots/producer.png)
+- Filtrer les messages selon les règles suivantes :
+    - Rejeter les messages vides ou constitués uniquement d’espaces
+    - Rejeter les messages contenant certains mots interdits (ex. : HACK, SPAM, XXX)
+    - Rejeter les messages dépassant une longueur de 100 caractères
 
-- Capture 3 — Routes vers `text-clean` / `text-dead-letter`
-    - <!-- COMMENTAIRE: Capture montrant les messages propres dans text-clean et les rejets dans text-dead-letter. -->
-    - ![consumers](screenshots/consumers.png)
+- Routage :
+    - Les messages valides (après filtrage + nettoyage) sont envoyés dans le topic text-clean
+    - Les messages invalides sont envoyés tels quels dans le topic text-dead-letter
 
-Notes :
-
-- Mots interdits exemples: HACK, SPAM, XXX
-- Longueur maximale: 100 caractères (après nettoyage)
-
+- Tester :
+    - Envoyer plusieurs messages (valides / invalides) dans text-input
