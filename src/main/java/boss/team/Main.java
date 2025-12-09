@@ -24,8 +24,13 @@ public class Main {
                 "text-input", Consumed.with(Serdes.String(), Serdes.String())
         );
 
+        KStream<String,String> cleanedText = source.mapValues(s -> s.trim().replaceAll("\\s+"," ").toUpperCase());
+
+
         // Print incoming messages
-        source.foreach((key, value) -> System.out.println("key=" + key + ", value=" + value));
+        cleanedText.foreach((key, value) -> System.out.println("key=" + key + ", value=" + value));
+
+//        replacedSpaces.to("text-input");
         // Build and start the stream
         KafkaStreams streams = new KafkaStreams(builder.build(), props);
         streams.start();
